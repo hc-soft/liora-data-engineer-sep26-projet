@@ -1,0 +1,12 @@
+airline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: pg_container
+      user: batch
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      port: 5432
+      dbname: airline
+      schema: public
+      threads: 1

@@ -1,0 +1,22 @@
+name: airline_platform
+version: "1.0.0"
+
+packages-install-path: /tmp/dbt_packages
+profile: dataplatform
+
+model-paths:
+- models
+
+seeds:
+  airline_platform:
+    +schema: raw
+
+models:
+  airline_platform:
+    +materialized: view
+    raw:
+      +schema: raw
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold
